@@ -76,6 +76,16 @@
       over: r.over + dots };
   }
 
+  /* Bruta temática: cuerpo propio, mismos ojos de papelería, corte y grietas */
+  function themed({ id, name, note, body, eyes, cut = "", marks = "", lines = "", dots = "", goo = 1, noLineHoles }) {
+    const [lx, ly, rL, rx, ry, rR] = eyes;
+    const pupil = (x, y, r) => `<circle cx="${x + r * -.28}" cy="${y + r * .42}" r="${r * .47}"/>`;
+    return { id, name, note, goo, noLineHoles, body, lines, cut, cw: 5,
+      holes: `<circle cx="${lx}" cy="${ly}" r="${rL}"/><circle cx="${rx}" cy="${ry}" r="${rR}"/>`,
+      eyeRing: `<circle cx="${lx}" cy="${ly}" r="${rL}"/><circle cx="${rx}" cy="${ry}" r="${rR}"/>`,
+      eyeLines: marks ? `<g stroke-width="5">${marks}</g>` : "",
+      over: pupil(lx, ly, rL) + pupil(rx, ry, rR) + dots };
+  }
   const SYMBOLS = [
     bru({ id: "bruta", name: "Bruta", note: "La mascota: piedra con la esquina tallada, ojos huecos y pupilas sueltas.", goo: 0, tx: 10, ty: 32, sc: .45 }),
     bru({ id: "corre", name: "Bruta corre", note: "Bruta con piernas y brazos, en movimiento. Para eventos, avisos y campañas.", tx: 28, ty: 10, sc: .36,
@@ -106,6 +116,43 @@
       body: `<path d="M34 96 L166 96 C166 138 138 158 100 158 C62 158 34 138 34 96 Z"/><path d="M118 80 L158 30" fill="none" stroke-width="24" stroke-linecap="round"/>`,
       lines: `<g stroke-width="15"><path d="M62 146 L52 180"/><path d="M100 156 L100 184"/><path d="M138 146 L148 180"/></g>`,
       holes: `<circle cx="66" cy="118" r="4"/><circle cx="92" cy="132" r="3.5"/><circle cx="122" cy="122" r="4.5"/><circle cx="142" cy="110" r="3"/><circle cx="104" cy="112" r="3"/><circle cx="78" cy="140" r="3"/>` },
+    /* ===== Bruta temática: una por proyecto, mismo trazo y mismos ojos ===== */
+    themed({ id: "t-secretroom", name: "Bruta Secret Room", note: "La S de Secret Room hecha piedra, con los ojos de Bruta.",
+      body: `<path d="M80.4 10.3 L167.3 10.8 L129.0 74.4 L128.2 41.3 L124.3 37.4 L75.3 58.5 L74.4 70.1 L100.6 117.8 L43.9 81.3 L37.0 71.4 L38.3 62.4 L65.4 18.1 Z M103.7 78.3 L161.7 116.6 L166.9 123.4 L166.4 133.8 L140.2 177.2 L133.3 184.9 L123.0 189.2 L32.3 189.2 L73.1 124.3 L72.7 157.4 L80.0 165.6 L121.3 148.4 L130.3 141.5 L131.2 129.5 Z" stroke-width="4" stroke-linejoin="round"/>`, eyes: [86, 27, 15, 120, 25, 11.5],
+      marks: `<path d="M46 58 L55 66 L50 78"/><path d="M118 167 L126 176 L121 185"/><path d="M146 12 L150 22 L163 20"/>` }),
+    themed({ id: "t-diente", name: "Bruta diente", note: "Piedra con forma de muela: consultorios y salud dental.",
+      body: `<path d="M40 74 C38 42 66 30 86 42 C95 48 105 48 114 42 C134 30 162 42 160 74 C159 100 150 116 147 140 C143 170 133 184 124 178 C115 172 114 144 100 144 C86 144 85 172 76 178 C67 184 57 170 53 140 C50 116 41 100 40 74 Z"/>`,
+      eyes: [80, 86, 17, 122, 84, 13], cut: "M128 38 L134 58 L158 62",
+      marks: `<path d="M56 98 L64 106 L60 118"/>`,
+      lines: `<g stroke-width="6"><path d="M170 30 L170 46"/><path d="M162 38 L178 38"/><path d="M28 34 L28 44"/><path d="M23 39 L33 39"/></g>` }),
+    themed({ id: "t-musculos", name: "Bruta fuerte", note: "Bruta con bíceps y banda en la frente: entrenamiento y disciplina.",
+      body: `<path transform="translate(30 46) scale(.36)" d="${ROCK}"/><path d="M52 104 C34 112 18 104 18 88 C18 74 30 70 36 78 C40 84 46 94 54 96 Z"/><path d="M156 98 C174 108 190 98 188 82 C186 70 174 68 170 76 C166 82 160 90 152 90 Z"/>`,
+      eyes: [88, 93, 13, 115, 91, 9.7], cut: `M${30+246*.36} ${46+40*.36} L${30+258*.36} ${46+84*.36} L${30+316*.36} ${46+130*.36} L${30+352*.36} ${46+118*.36}`,
+      marks: `<path d="M58 74 C84 62 118 56 150 60"/>`,
+      lines: `<g stroke-width="11"><path d="M24 78 L30 52"/><path d="M180 72 L172 46"/><path d="M80 146 L76 172 L64 176"/><path d="M118 146 L122 172 L134 176"/></g>`,
+      dots: `<circle cx="31" cy="48" r="8"/><circle cx="171" cy="42" r="8"/><path d="M140 52 C140 46 146 40 146 40 C146 40 152 46 152 52 C152 56 149 58 146 58 C143 58 140 56 140 52 Z"/>` }),
+    themed({ id: "t-pilon", name: "Bruta Pilón", note: "El signo de Pilón tallado en piedra, con los ojos de Bruta.",
+      body: `<path d="M64 20 C88 15 112 16 136 19 L132 58 C130 78 128 96 125 114 C109 118 91 118 75 114 C72 90 68 60 64 20 Z"/><path d="M66 160 C66 146 82 138 100 138 C118 138 135 146 135 160 C135 174 118 182 100 182 C82 182 66 174 66 160 Z"/>`,
+      eyes: [86, 50, 15, 116, 48, 11.5], cut: "M116 17 L120 32 L135 34",
+      marks: `<path d="M72 74 L80 84 L76 96"/><path d="M114 150 L120 158"/>` }),
+    themed({ id: "t-abogado", name: "Bruta abogada", note: "Bruta con lentes y corbata: despachos, consultorías y servicios serios.",
+      body: `<path transform="translate(20 14) scale(.4)" d="${ROCK}"/><path d="M92 124 L108 124 L105 136 L95 136 Z"/><path d="M95 136 L105 136 L113 172 L100 186 L87 172 Z"/>`,
+      eyes: [84, 67, 14.4, 114, 64, 10.8], cut: `M${20+246*.4} ${14+40*.4} L${20+258*.4} ${14+84*.4} L${20+316*.4} ${14+130*.4} L${20+352*.4} ${14+118*.4}`,
+      marks: `<path d="M98.4 66 Q101 60 103.2 64"/><path d="M69.6 64 L52 58"/><path d="M124.8 62 L148 54"/>` }),
+    themed({ id: "t-miel", name: "Bruta miel", note: "Una celda de panal con ojos que gotea miel: productos y marcas de origen.",
+      body: `<path d="M100 22 L158 55 L158 122 L100 155 L42 122 L42 55 Z"/><path d="M58 128 C58 150 62 168 69 168 C76 168 80 152 80 140 Z"/><path d="M118 144 C118 162 122 182 129 182 C136 182 140 162 140 134 Z"/>`,
+      eyes: [82, 84, 18, 121, 80, 13.5], cut: "M126 37 L132 56 L158 64",
+      marks: `<path d="M84 120 L92 115 L100 120 L100 129 L92 134 L84 129 Z"/>` }),
+    themed({ id: "t-mole", name: "Bruta molcajete", note: "El molcajete con ojos y vapor: cocina, recetas y sabor de casa.", noLineHoles: true,
+      body: `<path d="M34 96 L166 96 C166 138 138 158 100 158 C62 158 34 138 34 96 Z"/><path d="M118 80 L158 30" fill="none" stroke-width="24" stroke-linecap="round"/>`,
+      eyes: [80, 120, 15, 116, 118, 11.5],
+      lines: `<g stroke-width="15"><path d="M62 146 L52 180"/><path d="M100 156 L100 184"/><path d="M138 146 L148 180"/></g><g stroke-width="8"><path d="M58 84 C50 74 64 66 56 54"/><path d="M84 82 C76 72 90 64 82 50"/></g>`,
+      marks: `<circle cx="146" cy="112" r="3"/><circle cx="56" cy="110" r="3"/><circle cx="98" cy="144" r="3"/>` }),
+    themed({ id: "t-jeep", name: "Bruta todoterreno", note: "Bruta sobre ruedas: campañas automotrices y marcas en movimiento.",
+      body: `<path transform="translate(30 4) scale(.38)" d="${ROCK}"/>`,
+      eyes: [30 + 160 * .38, 4 + 132 * .38, 13.7, 30 + 236 * .38, 4 + 126 * .38, 10.3], cut: `M${30+246*.38} ${4+40*.38} L${30+258*.38} ${4+84*.38} L${30+316*.38} ${4+130*.38} L${30+352*.38} ${4+118*.38}`,
+      lines: `<g stroke-width="10"><circle cx="72" cy="140" r="20"/><circle cx="146" cy="136" r="20"/><path d="M14 92 L36 92"/><path d="M6 112 L30 112"/><path d="M16 132 L38 132"/></g>`,
+      dots: `<circle cx="72" cy="140" r="6"/><circle cx="146" cy="136" r="6"/><circle cx="170" cy="78" r="6"/>` }),
   ];
   let mid = 0;
   const lineMode = () => typeof state !== "undefined" && state.trazo === "linea";
