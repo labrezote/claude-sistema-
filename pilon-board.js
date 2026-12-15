@@ -37,6 +37,27 @@
     </div>`;
   }
 
+  /* ===== Contenido de pilon.app ===== */
+  const PLANES = [
+    { n: "Gratis", m: 0, a: 0, nota: "Para empezar", items: ["1 tarjeta", "Hasta 50 clientes", "Apple Wallet y Google Wallet", "Más de 20 temas", "Aviso de cercanía en 1 sucursal", "Pili: 10 preguntas al día"] },
+    { n: "Esencial", m: 349, a: 3490, nota: "Más popular", top: true, items: ["Todo lo de Gratis", "Hasta 1,000 clientes", "Aviso de cercanía en 3 sucursales", "4 campañas al mes", "Sello y foto de fondo propios", "Métricas básicas y exportar CSV", "Sin «Hecho con Pilón»", "Pili: 40 preguntas al día"] },
+    { n: "Pro", m: 699, a: 6990, nota: "Para crecer", items: ["Todo lo de Esencial", "Clientes ilimitados", "Hasta 5 tarjetas", "10 sucursales", "10 campañas al mes", "WhatsApp masivo a clientes que aceptaron", "Métricas avanzadas: en riesgo y mejores clientes", "Impresión Pro", "Animación del logo al escanear", "Niveles Bronce, Plata y Oro", "Pili: 150 preguntas al día"] },
+  ];
+  const GIROS = ["Restaurantes", "Cafeterías", "Taquerías", "Pizzerías", "Hamburguesas", "Pollo y alitas", "Sushi", "Mariscos", "Comida saludable", "Panaderías", "Postres y donas", "Heladerías", "Barberías", "Gyms"];
+  const CIUDADES = ["CDMX", "Estado de México", "Toluca", "Morelos", "Cuernavaca", "Puebla", "Querétaro", "Michoacán", "Oaxaca", "Chiapas"];
+  const FAQ = [
+    ["¿Mis clientes necesitan descargar una app?", "No. En iPhone la tarjeta vive en Apple Wallet y en Android en Google Wallet. Si alguien no tiene Wallet, puede usar la tarjeta desde el navegador."],
+    ["¿Necesito un lector o equipo especial?", "No. Creas tu tarjeta, imprimes tu QR y sellas con la cámara del celular."],
+    ["¿Cómo se registran mis clientes?", "Escanean el QR en caja, dejan su nombre y su número de WhatsApp, que sirve para identificarlos en el mostrador."],
+    ["¿Qué avisos reciben?", "Cuando les falta un sello, cuando su premio está por vencer (3 días antes), promociones y el aviso de cercanía a tu sucursal."],
+    ["¿Y si cambian de celular?", "Los sellos viven en Pilón: el cliente abre de nuevo el enlace de su tarjeta (se le puede reenviar por WhatsApp) y la vuelve a guardar."],
+    ["¿Funciona sin internet?", "El QR guardado funciona sin conexión; los sellos nuevos se sincronizan después."],
+    ["¿Puedo mandar promociones por WhatsApp?", "Sí, en el plan Pro y solo a clientes que aceptaron recibirlas. Pueden darse de baja respondiendo BAJA. Las campañas en Wallet están desde Esencial."],
+    ["¿Hay prueba gratis?", "Sí: 14 días de Pro gratis, sin tarjeta de crédito. Al terminar sigues en el plan Gratis si no eliges otro."],
+    ["¿Puedo cancelar?", "Cuando quieras, desde el panel: Plan → «Cambiar a Gratis». Tus tarjetas siguen funcionando con los límites del plan Gratis."],
+    ["¿Hay reembolso?", "En tu primera compra puedes pedir el 100 % del primer cobro dentro de los primeros 5 días hábiles."],
+    ["¿Dan factura?", "Sí. Escribe a hola@pilon.app con los datos fiscales de tu negocio."],
+  ];
   function render(root) {
     const st = {
       raiz: { name: "Café Raíz", icon: "cup", reward: "Café gratis", total: 8, s: 6, rot: -4, qr: true },
@@ -128,7 +149,33 @@
         </div>
       </div>
 
-      <section class="pb-box lima pb-end">${logo(N, "lg")}<span>www.pilon.app</span></section>
+      ${head("06", "Precios", "MXN · IVA incluido")}
+      <div class="pb-billing" role="group" aria-label="Periodo de cobro"><button type="button" class="on" data-bill="m">Mensual</button><button type="button" data-bill="a">Anual · 2 meses gratis</button></div>
+      <div class="pb-plans">${PLANES.map((pl) => `
+        <section class="pb-box pb-pad pb-plan${pl.top ? " lima" : ""}"><span class="pb-lab ${pl.top ? "dark" : "lima"}"><span>${pl.n}</span><span>${pl.nota}</span></span>
+          <b class="pb-price" data-m="${pl.m}" data-a="${pl.a}">$${pl.m.toLocaleString("es-MX")}<small>/mes</small></b>
+          <ul>${pl.items.map((i) => `<li>${i}</li>`).join("")}</ul></section>`).join("")}
+      </div>
+      <p class="pb-cap">14 días de Pro gratis · sin tarjeta de crédito · lista en minutos · pago con tarjeta vía Stripe</p>
+
+      ${head("07", "Para quién es", "Hecho en México")}
+      <div class="pb-row2">
+        <section class="pb-box crema pb-pad"><span class="pb-lab dark">Giros</span><span class="pb-chips">${GIROS.map((g) => `<i>${g}</i>`).join("")}</span></section>
+        <section class="pb-box pb-pad"><span class="pb-lab lima">Cobertura</span><span class="pb-chips dark">${CIUDADES.map((g) => `<i>${g}</i>`).join("")}</span><span class="pb-big"><b>+150</b> negocios usando Pilón</span></section>
+      </div>
+
+      ${head("08", "Preguntas frecuentes")}
+      <div class="pb-faq">${FAQ.map(([q, r]) => `<details class="pb-box"><summary>${q}<i>+</i></summary><p>${r}</p></details>`).join("")}</div>
+
+      ${head("09", "Contacto y redes")}
+      <div class="pb-contact">
+        <a class="pb-box lima pb-pad" href="https://www.pilon.app" target="_blank" rel="noopener"><span class="pb-lab dark">Web</span><b>pilon.app ↗</b></a>
+        <a class="pb-box pb-pad" href="https://www.instagram.com/pilon.app/" target="_blank" rel="noopener"><span class="pb-lab lima">Instagram</span><b>@pilon.app ↗</b></a>
+        <a class="pb-box pb-pad" href="tel:+525510075550"><span class="pb-lab lima">Teléfono</span><b>(55) 1007 5550</b></a>
+        <a class="pb-box crema pb-pad" href="mailto:hola@pilon.app"><span class="pb-lab dark">Correo</span><b>hola@pilon.app</b></a>
+      </div>
+
+      <section class="pb-box lima pb-end">${logo(N, "lg")}<span>www.pilon.app · @pilon.app</span></section>
       <div class="pb-top foot"><span>Brand board · V3</span><span>Negro · Lima · Crema</span></div>
     </div>`;
 
@@ -154,6 +201,11 @@
       try { navigator.clipboard.writeText(b.dataset.hex).then(ok, () => (em.textContent = b.dataset.hex)); } catch (e) { em.textContent = b.dataset.hex; }
     }));
     root.querySelectorAll("[data-tile]").forEach((b) => b.addEventListener("click", () => { b.classList.remove("wig"); void b.offsetWidth; b.classList.add("wig"); }));
+    root.querySelectorAll("[data-bill]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.bill;
+      root.querySelectorAll("[data-bill]").forEach((x) => x.classList.toggle("on", x === b));
+      root.querySelectorAll(".pb-price").forEach((el) => { const v = +el.dataset[k]; el.innerHTML = `$${v.toLocaleString("es-MX")}<small>/${k === "a" ? "año" : "mes"}</small>`; });
+    }));
     draw();
   }
   window.CaseInteractive = Object.assign(window.CaseInteractive || {}, { pilon: render });

@@ -502,3 +502,34 @@ img.photo{object-position:center top}
 .sr-rules{margin:0}
 @media (max-width:760px){.sr-brand{grid-template-columns:1fr 1fr}.sr-brand .wide{grid-column:span 2}.sr-type{grid-template-columns:1fr}.sr-tees,.sr-stickers,.sr-fotos{grid-template-columns:1fr 1fr}}
 .sr-tees figure{background:#2b2b2e}
+
+/* Pilón · precios, giros, preguntas y contacto */
+.pb-billing{display:inline-flex;gap:4px;padding:4px;border:1.5px solid var(--bd);border-radius:99px;margin:4px 0 12px}
+.pb-billing button{font:900 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:99px;border:0;background:none;color:var(--c);cursor:pointer}
+.pb-billing button.on{background:var(--l);color:var(--n)}
+.pb-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pb-price{font-weight:900;font-size:clamp(30px,5cqw,46px);line-height:1;color:var(--c)}
+.pb-plan.lima .pb-price{color:var(--n)}
+.pb-price small{font-size:13px;font-weight:400;margin-left:4px;opacity:.75}
+.pb-plan ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px;line-height:1.35}
+.pb-plan li{padding-left:18px;position:relative}
+.pb-plan li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--l)}
+.pb-plan.lima li::before{background:var(--n)}
+.pb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb-chips i{font-style:normal;font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;background:var(--n);color:var(--c)}
+.pb-chips.dark i{background:transparent;border:1.5px solid var(--bd)}
+.pb-big{font-size:13px;color:var(--c)}
+.pb-big b{display:block;font-size:clamp(36px,6cqw,56px);font-weight:900;color:var(--l);line-height:1}
+.pb-faq{display:grid;gap:8px}
+.pb-faq details{padding:0}
+.pb-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;padding:16px 18px;font-weight:700;font-size:14px;color:var(--c)}
+.pb-faq summary::-webkit-details-marker{display:none}
+.pb-faq summary i{font-style:normal;color:var(--l);font-weight:900;transition:transform .25s}
+.pb-faq details[open] summary i{transform:rotate(45deg)}
+.pb-faq p{margin:0;padding:0 18px 16px;font-size:13px;line-height:1.5;color:var(--c);opacity:.85}
+.pb-contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pb-contact a{text-decoration:none;color:var(--c)}
+.pb-contact a.lima,.pb-contact a.crema{color:var(--n)}
+.pb-contact b{font-weight:900;font-size:clamp(14px,2cqw,18px);word-break:break-word}
+.pb-contact a:hover{transform:translateY(-2px)}
+@container (max-width:720px){.pb-plans{grid-template-columns:minmax(0,1fr)}.pb-contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
