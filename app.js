@@ -16,8 +16,8 @@ window.PB_DATA = {
     { photo: "", title: "Identidad para despacho de abogados", client: "Despacho jurídico", category: "branding", mood: "papelnoche", sym: "t-abogado", year: "2025", summary: "Branding para despacho de abogados. Descripción pendiente.", metric: "" },
     { photo: "", title: "Pilón: tarjetas de lealtad para Apple y Google Wallet", client: "Pilón · pilon.app", category: "software", mood: "agave", sym: "t-pilon", year: "2026",
       url: "https://www.pilon.app", interactive: "pilon",
-      summary: "Pilón es un software mexicano de tarjetas de lealtad digitales. El negocio pone un QR en caja; el cliente lo escanea, deja su nombre y guarda su tarjeta de sellos o puntos en Apple Wallet o Google Wallet, sin descargar ninguna app. Hicimos la marca completa y el producto: naming, identidad, sitio web, panel del negocio, tarjetas y notificaciones. Hoy más de 150 negocios usan Pilón.",
-      metric: "+150 negocios usando Pilón",
+      summary: "Pilón es un software mexicano de tarjetas de lealtad digitales. El negocio pone un QR en caja; el cliente lo escanea, deja su nombre y guarda su tarjeta de sellos o puntos en Apple Wallet o Google Wallet, sin descargar ninguna app. Hicimos la marca completa y el producto: naming, identidad, sitio web, panel del negocio, tarjetas y notificaciones. Hoy más de 100 negocios usan Pilón.",
+      metric: "+100 negocios usando Pilón",
       details: [["Rol", "Naming, branding, producto y web"], ["Plataforma", "Apple Wallet · Google Wallet"], ["Para", "Cafeterías, taquerías, barberías, gyms y más"], ["Planes", "Gratis · Esencial $349/mes · Pro $699/mes"], ["Instagram", "@pilon.app"], ["Contacto", "hola@pilon.app · (55) 1007 5550"]],
       features: [
         ["Pon tu QR en caja", "El cliente escanea con la cámara, deja su nombre y guarda la tarjeta en su Wallet."],

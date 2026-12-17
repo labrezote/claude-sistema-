@@ -161,7 +161,7 @@
       ${head("07", "Para quién es", "Hecho en México")}
       <div class="pb-row2">
         <section class="pb-box crema pb-pad"><span class="pb-lab dark">Giros</span><span class="pb-chips">${GIROS.map((g) => `<i>${g}</i>`).join("")}</span></section>
-        <section class="pb-box pb-pad"><span class="pb-lab lima">Cobertura</span><span class="pb-chips dark">${CIUDADES.map((g) => `<i>${g}</i>`).join("")}</span><span class="pb-big"><b>+150</b> negocios usando Pilón</span></section>
+        <section class="pb-box pb-pad"><span class="pb-lab lima">Cobertura</span><span class="pb-chips dark">${CIUDADES.map((g) => `<i>${g}</i>`).join("")}</span><span class="pb-big"><b>+100</b> negocios usando Pilón</span></section>
       </div>
 
       ${head("08", "Preguntas frecuentes")}
